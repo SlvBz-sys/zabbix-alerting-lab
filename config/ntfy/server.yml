@@ -1,0 +1,11 @@
+# /etc/ntfy/server.yml — пример для self-hosted ntfy за Zabbix.
+# Подставьте свой внешний адрес и проверьте права: каталог /var/lib/ntfy принадлежит _ntfy.
+base-url: "http://192.0.2.10:2586"
+listen-http: ":2586"
+cache-file: "/var/lib/ntfy/cache.db"
+cache-duration: "48h"
+auth-file: "/var/lib/ntfy/user.db"
+auth-default-access: "deny-all"
+behind-proxy: false
+enable-signup: false
+attachment-cache-dir: "/var/lib/ntfy/attachments"

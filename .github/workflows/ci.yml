@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Shell syntax
+        run: bash -n scripts/*.sh
+      - name: Validate YAML and webhook JS syntax
+        run: |
+          python3 -m pip install --quiet pyyaml
+          python3 - <<'PY'
+          import yaml
+          yaml.safe_load(open('config/ntfy/server.yml'))
+          print('server.yml: YAML OK')
+          PY
+          node -e "new Function(require('fs').readFileSync('zabbix/ntfy-webhook.js','utf8')); console.log('webhook JS syntax OK')"
+
+  markdownlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: DavidAnson/markdownlint-cli2-action@v25
+        with:
+          globs: "**/*.md"
